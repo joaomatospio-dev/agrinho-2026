@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroEquilíbrio • Futuro Sustentável</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .agro-gradient {
+            background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+        }
+
+        .section-header {
+            font-size: 2.75rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .balance-bar {
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+        }
+
+        .sustainable-bg {
+            background-image: 
+                linear-gradient(rgba(22, 101, 52, 0.92), rgba(20, 83, 45, 0.95)),
+                url('https://picsum.photos/id/1018/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-[#166534] rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-leaf text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-3xl tracking-tighter text-[#166534]">Agro</span>
+                        <span class="font-bold text-3xl tracking-tighter text-[#ca8a04]">Equilíbrio</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#sobre" class="hover:text-[#166534] transition-colors">Sobre</a>
+                    <a href="#solucoes" class="hover:text-[#166534] transition-colors">Soluções</a>
+                    <a href="#impacto" class="hover:text-[#166534] transition-colors">Impacto</a>
+                    <a href="#simulador" class="hover:text-[#166534] transition-colors">Simulador</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-x-3">
+                    <button onclick="document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-6 py-2.5 bg-[#166534] hover:bg-[#14532d] text-white text-sm font-semibold rounded-3xl transition-all active:scale-[0.985]">
+                        Testar Equilíbrio
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-slate-700 hover:bg-slate-100 rounded-2xl transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="sustainable-bg h-[100dvh] min-h-[700px] flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 shadow-sm border border-white/60">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                    <span class="text-emerald-700 text-sm font-semibold tracking-wider">BRASIL 2030 • META ALCANÇADA</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-[1.05] tracking-tighter text-white">
+                    Produção forte.<br>
+                    <span class="text-[#ca8a04]">Planeta protegido.</span>
+                </h1>
+                
+                <p class="mt-6 max-w-md text-xl text-white/90 leading-relaxed">
+                    A nova geração da agricultura brasileira: 
+                    alta produtividade com equilíbrio ambiental real.
+                </p>
+
+                <div class="flex flex-wrap gap-4 mt-10">
+                    <button onclick="document.getElementById('solucoes').scrollIntoView({ behavior: 'smooth' })" 
+                            class="group flex items-center justify-center gap-x-3 bg-white hover:bg-amber-50 text-[#166534] font-semibold px-8 h-14 rounded-3xl transition-all text-base shadow-lg active:scale-[0.985]">
+                        <span>Conhecer as soluções</span>
+                        <i class="fa-solid fa-arrow-right group-active:translate-x-1 transition-transform"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex items-center justify-center gap-x-3 border-2 border-white/70 hover:bg-white/10 text-white font-semibold px-8 h-14 rounded-3xl transition-all text-base backdrop-blur-sm">
+                        <i class="fa-solid fa-balance-scale mr-2"></i>
+                        <span>Simular meu equilíbrio</span>
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-x-8 text-white/80 text-sm">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 bg-white/90 rounded-full border-2 border-white overflow-hidden"><img src="https://picsum.photos/id/1005/32/32" class="w-full h-full object-cover"></div>
+                        <div class="w-8 h-8 bg-white/90 rounded-full border-2 border-white overflow-hidden"><img src="https://picsum.photos/id/1011/32/32" class="w-full h-full object-cover"></div>
+                        <div class="w-8 h-8 bg-white/90 rounded-full border-2 border-white overflow-hidden"><img src="https://picsum.photos/id/201/32/32" class="w-full h-full object-cover"></div>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-white">+4.800</span> produtores já transformaram suas fazendas
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 hidden md:block">
+            <div class="flex flex-col items-center text-white/60 text-xs tracking-[3px]">
+                <span>ROLE PARA DESCOBRIR</span>
+                <i class="fa-solid fa-chevron-down mt-1 animate-bounce"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- SOBRE SECTION -->
+    <section id="sobre" class="max-w-screen-2xl mx-auto px-8 pt-20 pb-16">
+        <div class="grid md:grid-cols-12 gap-x-16 items-center">
+            <div class="md:col-span-7">
+                <div class="uppercase tracking-[3px] text-emerald-700 text-xs font-bold mb-3">O NOVO PARADIGMA</div>
+                <h2 class="section-header leading-none tracking-tighter">Equilíbrio não é <span class="text-emerald-700">renúncia</span>.<br>É inteligência.</h2>
+                
+                <div class="mt-8 max-w-xl text-lg text-slate-600 leading-relaxed">
+                    Durante décadas acreditamos que produzir mais significava destruir mais. 
+                    Hoje a ciência e a tecnologia provam o contrário. 
+                    É possível dobrar a produção de alimentos, fibras e energia 
+                    enquanto se restaura o solo, a água e a biodiversidade.
+                </div>
+            </div>
+            
+            <div class="md:col-span-5 mt-12 md:mt-0">
+                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+                    <div class="flex items-start gap-x-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 flex-shrink-0 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-globe fa-2x"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-xl">Brasil: potência agroambiental</div>
+                            <p class="text-slate-600 mt-2 text-[15px]">
+                                Somos o país que mais pode liderar a transição global para uma agricultura 
+                                verdadeiramente regenerativa e de alto rendimento.
+                            </p>
+                            <div class="mt-5 text-xs font-medium flex items-center gap-x-2 text-emerald-700">
+                                <div class="h-px flex-1 bg-emerald-200"></div>
+                                <span>2035: META DE CARBONO NEGATIVO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUÇÕES -->
+    <section id="solucoes" class="bg-white py-16 border-y border-slate-100">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <div class="text-emerald-700 font-bold tracking-widest text-xs">SOLUÇÕES COMPROVADAS</div>
+                    <h3 class="text-5xl font-bold tracking-tighter">Tecnologia + Natureza</h3>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                
+                <div class="card-hover bg-white border border-slate-200 rounded-3xl p-7 group">
+                    <div class="w-14 h-14 bg-[#166534] text-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-satellite fa-2x"></i>
+                    </div>
+                    <h4 class="font-bold text-2xl tracking-tight">Agricultura de Precisão 4.0</h4>
+                    <p class="mt-4 text-slate-600">Drones, sensores IoT e IA que aplicam insumos exatamente onde e quando a planta precisa. Redução de até 35% no uso de fertilizantes e defensivos.</p>
+                    <div class="mt-6 flex items-center text-xs font-semibold text-emerald-700">
+                        <span class="px-3 py-1 bg-emerald-100 rounded-2xl">+28% produtividade</span>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-white border border-slate-200 rounded-3xl p-7 group">
+                    <div class="w-14 h-14 bg-amber-600 text-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-tree fa-2x"></i>
+                    </div>
+                    <h4 class="font-bold text-2xl tracking-tight">Sistemas Agroflorestais</h4>
+                    <p class="mt-4 text-slate-600">Integração de árvores nativas com lavouras e pastagens. Recupera solo degradado, aumenta biodiversidade e gera renda extra com madeira e frutas.</p>
+                    <div class="mt-6 flex items-center text-xs font-semibold text-emerald-700">
+                        <span class="px-3 py-1 bg-emerald-100 rounded-2xl">+180% biodiversidade</span>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-white border border-slate-200 rounded-3xl p-7 group">
+                    <div class="w-14 h-14 bg-emerald-700 text-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-solar-panel fa-2x"></i>
+                    </div>
+                    <h4 class="font-bold text-2xl tracking-tight">Energia Renovável no Campo</h4>
+                    <p class="mt-4 text-slate-600">Usinas solares e biogás gerados a partir de resíduos da própria fazenda. Autossuficiência energética e venda de créditos de carbono.</p>
+                    <div class="mt-6 flex items-center text-xs font-semibold text-emerald-700">
+                        <span class="px-3 py-1 bg-emerald-100 rounded-2xl">-92% emissões</span>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-white border border-slate-200 rounded-3xl p-7 group">
+                    <div class="w-14 h-14 bg-teal-700 text-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-seedling fa-2x"></i>
+                    </div>
+                    <h4 class="font-bold text-2xl tracking-tight">Manejo Regenerativo do Solo</h4>
+                    <p class="mt-4 text-slate-600">Plantio direto, rotação de culturas, adubação verde e compostagem. Solo vivo que retém mais água e carbono, reduzindo necessidade de irrigação.</p>
+                    <div class="mt-6 flex items-center text-xs font-semibold text-emerald-700">
+                        <span class="px-3 py-1 bg-emerald-100 rounded-2xl">+4,2% matéria orgânica/ano</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACTO -->
+    <section id="impacto" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <div class="text-center mb-14">
+            <div class="text-emerald-700 font-bold tracking-[3px] text-xs mb-2">RESULTADOS REAIS</div>
+            <h3 class="text-5xl font-bold tracking-tighter">O que acontece quando o equilíbrio funciona</h3>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 text-center">
+                <div class="text-emerald-600 text-5xl font-bold stat-number" data-target="47">0</div>
+                <div class="text-emerald-700 font-semibold mt-1">aumento médio de produtividade</div>
+                <div class="text-xs text-slate-500 mt-4">em fazendas que adotaram o modelo completo</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 text-center">
+                <div class="text-emerald-600 text-5xl font-bold stat-number" data-target="68">0</div>
+                <div class="text-emerald-700 font-semibold mt-1">redução no uso de água</div>
+                <div class="text-xs text-slate-500 mt-4">por hectare com manejo inteligente</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 text-center">
+                <div class="text-emerald-600 text-5xl font-bold stat-number" data-target="312">0</div>
+                <div class="text-emerald-700 font-semibold mt-1">toneladas de CO₂ capturadas</div>
+                <div class="text-xs text-slate-500 mt-4">por fazenda/ano em média</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 text-center">
+                <div class="text-emerald-600 text-5xl font-bold stat-number" data-target="94">0</div>
+                <div class="text-emerald-700 font-semibold mt-1">satisfação dos produtores</div>
+                <div class="text-xs text-slate-500 mt-4">que implementaram o programa</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR DE EQUILÍBRIO -->
+    <section id="simulador" class="bg-[#0f172a] py-16 text-white">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <div class="inline-block px-4 py-1 bg-white/10 rounded-3xl text-xs tracking-widest font-semibold mb-3">INTERATIVO</div>
+                    <h3 class="text-5xl font-bold tracking-tighter">Simule seu equilíbrio</h3>
+                    <p class="text-white/70 mt-3 max-w-md mx-auto">Ajuste os controles e veja como produção e sustentabilidade podem caminhar juntas na sua realidade.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-9">
+                    <div class="grid md:grid-cols-2 gap-x-10 gap-y-9">
+                        
+                        <div>
+                            <div class="flex justify-between items-baseline mb-3">
+                                <div>
+                                    <span class="font-semibold">Intensidade Produtiva</span>
+                                    <span class="text-xs text-white/50 ml-2">(quanto mais produção)</span>
+                                </div>
+                                <span id="prod-value" class="font-mono text-2xl font-bold text-amber-400">65</span>
+                            </div>
+                            <input type="range" id="prod-slider" 
+                                   class="w-full accent-amber-400" 
+                                   min="10" max="100" step="5" value="65">
+                            <div class="flex justify-between text-xs text-white/50 mt-1">
+                                <div>Conservadora</div>
+                                <div>Máxima produção</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-baseline mb-3">
+                                <div>
+                                    <span class="font-semibold">Práticas Sustentáveis</span>
+                                    <span class="text-xs text-white/50 ml-2">(quanto mais verde)</span>
+                                </div>
+                                <span id="sust-value" class="font-mono text-2xl font-bold text-emerald-400">70</span>
+                            </div>
+                            <input type="range" id="sust-slider" 
+                                   class="w-full accent-emerald-400" 
+                                   min="10" max="100" step="5" value="70">
+                            <div class="flex justify-between text-xs text-white/50 mt-1">
+                                <div>Poucas práticas</div>
+                                <div>Regenerativo total</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-white/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="font-semibold">Seu Score de Equilíbrio</div>
+                            <div id="score" 
+                                 class="text-6xl font-bold tabular-nums transition-all duration-300 text-white">82</div>
+                        </div>
+                        
+                        <div class="h-4 bg-white/10 rounded-3xl overflow-hidden mb-2">
+                            <div id="balance-bar" 
+                                 class="h-4 rounded-3xl balance-bar transition-all duration-500"
+                                 style="width: 82%; background: linear-gradient(to right, #ca8a04, #166534)"></div>
+                        </div>
+                        
+                        <div id="balance-message" 
+                             class="text-center text-sm font-medium text-emerald-300">
+                            Excelente equilíbrio! Alta produção com forte proteção ambiental.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="text-center mb-10">
+            <h3 class="text-4xl font-bold tracking-tight">Quem já está colhendo resultados</h3>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-7 rounded-3xl border border-slate-100">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <img src="https://picsum.photos/id/1005/48/48" class="w-12 h-12 rounded-2xl object-cover" alt="">
+                    <div>
+                        <div class="font-semibold">João Pedro Mendes</div>
+                        <div class="text-xs text-slate-500">Fazenda Santa Clara • MT • 4.800 ha</div>
+                    </div>
+                </div>
+                <p class="italic text-slate-600">"Aumentamos a produção de soja em 41% e reduzimos o uso de defensivos em mais da metade. O solo hoje é mais vivo do que nunca."</p>
+                <div class="text-emerald-600 text-xs font-bold mt-4">Score de Equilíbrio: 91</div>
+            </div>
+            
+            <div class="bg-white p-7 rounded-3xl border border-slate-100">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <img src="https://picsum.photos/id/1011/48/48" class="w-12 h-12 rounded-2xl object-cover" alt="">
+                    <div>
+                        <div class="font-semibold">Mariana Costa</div>
+                        <div class="text-xs text-slate-500">Grupo AgroVerde • GO • 12 mil ha</div>
+                    </div>
+                </div>
+                <p class="italic text-slate-600">"Conseguimos vender créditos de carbono e ainda aumentamos a rentabilidade. Hoje a fazenda é referência em regeneração no Cerrado."</p>
+                <div class="text-emerald-600 text-xs font-bold mt-4">Score de Equilíbrio: 87</div>
+            </div>
+            
+            <div class="bg-white p-7 rounded-3xl border border-slate-100">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <img src="https://picsum.photos/id/201/48/48" class="w-12 h-12 rounded-2xl object-cover" alt="">
+                    <div>
+                        <div class="font-semibold">Carlos Alberto Ribeiro</div>
+                        <div class="text-xs text-slate-500">Fazenda Rio Verde • PR • 1.900 ha</div>
+                    </div>
+                </div>
+                <p class="italic text-slate-600">"Minha família duvidava no começo. Hoje temos o melhor solo da região e a produção de leite e grãos nunca foi tão estável."</p>
+                <div class="text-emerald-600 text-xs font-bold mt-4">Score de Equilíbrio: 94</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0f172a] text-white/70 text-sm py-9 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-y-4 text-center md:text-left">
+            <div>
+                © 2026 AgroEquilíbrio • Todos os direitos reservados<br>
+                <span class="text-xs">Uma iniciativa para o futuro da agricultura brasileira</span>
+            </div>
+            <div class="flex gap-x-6 text-xs">
+                <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+                <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                <a href="#" class="hover:text-white transition-colors">Transparência</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#ca8a04');
+        }
+        
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            btn.addEventListener('click', () => {
+                const menu = document.createElement('div');
+                menu.className = `fixed inset-0 bg-black/60 z-[60] md:hidden`;
+                menu.innerHTML = `
+                    <div class="bg-white w-4/5 max-w-xs h-full p-8">
+                        <div class="flex justify-between items-center mb-8">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-9 h-9 bg-[#166534] rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-leaf text-white"></i>
+                                </div>
+                                <span class="font-bold text-2xl text-[#166534]">AgroEquilíbrio</span>
+                            </div>
+                            <button class="text-3xl text-slate-400">&times;</button>
+                        </div>
+                        
+                        <div class="flex flex-col gap-y-1 text-lg">
+                            <a href="#sobre" class="py-3 px-4 hover:bg-slate-100 rounded-2xl">Sobre o conceito</a>
+                            <a href="#solucoes" class="py-3 px-4 hover:bg-slate-100 rounded-2xl">Nossas soluções</a>
+                            <a href="#impacto" class="py-3 px-4 hover:bg-slate-100 rounded-2xl">Impacto real</a>
+                            <a href="#simulador" class="py-3 px-4 hover:bg-slate-100 rounded-2xl">Simulador</a>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(menu);
+                
+                menu.addEventListener('click', (e) => {
+                    if (e.target === menu) menu.remove();
+                });
+                
+                menu.querySelector('button').addEventListener('click', () => menu.remove());
+            });
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 1800;
+                const startTime = performance.now();
+                
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(eased * target);
+                    
+                    counter.textContent = current;
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target;
+                    }
+                }
+                
+                requestAnimationFrame(update);
+            });
+        }
+
+        function setupSimulator() {
+            const prodSlider = document.getElementById('prod-slider');
+            const sustSlider = document.getElementById('sust-slider');
+            const prodValue = document.getElementById('prod-value');
+            const sustValue = document.getElementById('sust-value');
+            const scoreEl = document.getElementById('score');
+            const bar = document.getElementById('balance-bar');
+            const messageEl = document.getElementById('balance-message');
+
+            function updateBalance() {
+                const prod = parseInt(prodSlider.value);
+                const sust = parseInt(sustSlider.value);
+                
+                prodValue.textContent = prod;
+                sustValue.textContent = sust;
+                
+                let score = Math.round((prod * 0.45) + (sust * 0.55));
+                
+                const diff = Math.abs(prod - sust);
+                if (diff < 15) score = Math.min(98, score + 8);
+                if (diff < 8) score = Math.min(99, score + 4);
+                
+                scoreEl.textContent = score;
+                bar.style.width = `${score}%`;
+                
+                if (score >= 85) {
+                    bar.style.background = 'linear-gradient(to right, #166534, #4ade80)';
+                    messageEl.innerHTML = 'Excelente equilíbrio! Alta produção com forte proteção ambiental.';
+                    messageEl.className = 'text-center text-sm font-medium text-emerald-300';
+                } else if (score >= 70) {
+                    bar.style.background = 'linear-gradient(to right, #ca8a04, #166534)';
+                    messageEl.innerHTML = 'Bom equilíbrio. Ainda há espaço para melhorar a sustentabilidade.';
+                    messageEl.className = 'text-center text-sm font-medium text-amber-300';
+                } else if (score >= 55) {
+                    bar.style.background = 'linear-gradient(to right, #ca8a04, #854d0e)';
+                    messageEl.innerHTML = 'Equilíbrio moderado. Recomendamos aumentar as práticas regenerativas.';
+                    messageEl.className = 'text-center text-sm font-medium text-amber-400';
+                } else {
+                    bar.style.background = 'linear-gradient(to right, #b45309, #854d0e)';
+                    messageEl.innerHTML = 'Foco excessivo na produção. Risco de degradação ambiental a longo prazo.';
+                    messageEl.className = 'text-center text-sm font-medium text-orange-300';
+                }
+            }
+
+            prodSlider.addEventListener('input', updateBalance);
+            sustSlider.addEventListener('input', updateBalance);
+            
+            setTimeout(() => {
+                updateBalance();
+            }, 300);
+        }
+
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        function init() {
+            initializeTailwind();
+            setupMobileMenu();
+            setupSmoothScroll();
+            setupSimulator();
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.disconnect();
+                    }
+                });
+            }, { threshold: 0.6 });
+            
+            const impactoSection = document.getElementById('impacto');
+            if (impactoSection) observer.observe(impactoSection);
+            
+            console.log('%c[AgroEquilíbrio] Site carregado com sucesso.', 'color:#166534');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
